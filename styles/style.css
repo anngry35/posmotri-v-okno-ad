@@ -80,7 +80,6 @@ ol {
 /* ---------- Видео ---------- */
 
 .result__video-container {
-  /* нужен, чтобы прелоадер и ошибка (position: absolute) встали внутрь контейнера */
   position: relative;
   inline-size: 711px;
   block-size: 386px;
