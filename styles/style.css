@@ -1,6 +1,7 @@
 *,
 *::before,
 *::after {
+  /* padding и border входят в заданную ширину/высоту — размеры из Figma сходятся */
   box-sizing: border-box;
 }
 
@@ -11,6 +12,7 @@ html {
 /* ---------- Страница и лейаут ---------- */
 
 .page {
+  /* центрируем .content по горизонтали и вертикали */
   display: flex;
   justify-content: center;
   align-items: center;
@@ -23,6 +25,7 @@ html {
   background-color: #1b1919;
 }
 
+/* сбрасываем браузерные отступы */
 h1,
 h2,
 h3,
@@ -42,6 +45,7 @@ ol {
   list-style: none;
 }
 
+/* прячет элемент визуально, но оставляет доступным для скринридеров и клавиатуры */
 .visually-hidden {
   position: absolute;
   inline-size: 1px;
@@ -54,18 +58,21 @@ ol {
 
 .content {
   display: flex;
+  /* левая и правая колонки прижаты к низу */
   align-items: flex-end;
   gap: 30px;
   inline-size: 1140px;
 }
 
 .result {
+  /* фиксированная ширина: не растягивается и не сжимается */
   flex: 0 0 711px;
 }
 
 .content__details {
   display: flex;
   flex-direction: column;
+  /* занимает всё оставшееся место (1140 − 711 − 30 = 399px) */
   flex-grow: 1;
   gap: 26px;
 }
@@ -73,6 +80,7 @@ ol {
 /* ---------- Видео ---------- */
 
 .result__video-container {
+  /* нужен, чтобы прелоадер и ошибка (position: absolute) встали внутрь контейнера */
   position: relative;
   inline-size: 711px;
   block-size: 386px;
@@ -80,9 +88,11 @@ ol {
 }
 
 .result__video {
+  /* убирает лишний зазор под видео (оно inline по умолчанию) */
   display: block;
   inline-size: 100%;
   block-size: 100%;
+  /* видео заполняет блок, лишнее обрезается, пропорции сохраняются */
   object-fit: cover;
 }
 
@@ -90,11 +100,13 @@ ol {
 
 .search-form {
   display: flex;
+  /* свободное место делится между городом, временем и кнопкой */
   justify-content: space-between;
   align-items: flex-start;
 }
 
 .search-form__fieldset {
+  /* fieldset по умолчанию не сжимается меньше содержимого — отключаем */
   min-inline-size: 0;
   border: none;
 }
@@ -102,6 +114,7 @@ ol {
 .search-form__fieldset-title {
   margin-block-end: 5px;
   font-size: 18px;
+  /* у h2 по умолчанию жирный шрифт, в макете обычный */
   font-weight: 400;
   line-height: 22px;
 }
@@ -117,19 +130,23 @@ ol {
   display: flex;
   align-items: center;
   gap: 5px;
+  /* лейбл по ширине содержимого, а не на всю строку */
   inline-size: fit-content;
   line-height: 22px;
 }
 
+/* обводка вокруг лейбла, когда внутри элемент в фокусе с клавиатуры */
 .search-form__label:has(:focus-visible) {
   outline: 1px solid #fff;
   outline-offset: 2px;
 }
 
+/* курсор-рука только у чекбоксов, у поля города — обычный */
 .search-form__checkbox-list .search-form__label {
   cursor: pointer;
 }
 
+/* подчёркиваем текст при наведении на любую часть лейбла */
 .search-form__checkbox-list .search-form__label:hover .search-form__label-text {
   text-decoration: underline;
 }
@@ -138,14 +155,17 @@ ol {
   inline-size: 225px;
   block-size: 27px;
   padding: 0;
+  /* оставляем только верхнюю и нижнюю границы */
   border: none;
   border-block: 1px solid #fff;
   border-radius: 0;
   color: #fff;
+  /* инпут сам не наследует шрифт, поэтому указываем явно */
   font-family: inherit;
   font-size: 18px;
   line-height: 22px;
   background-color: transparent;
+  /* убираем браузерные стили, чтобы везде выглядело одинаково */
   appearance: none;
 }
 
@@ -153,20 +173,24 @@ ol {
   color: rgb(255 255 255 / 0.7);
 }
 
+/* обводку при фокусе рисует лейбл (см. :has выше) */
 .search-form__textfield:focus {
   outline: none;
 }
 
-/* Псевдо-чекбокс */
+/* Псевдо-чекбокс: настоящий скрыт, вместо него рисуем свой */
 
 .search-form__pseudo-checkbox {
+  /* не даём флексу сплющить квадрат */
   flex-shrink: 0;
   inline-size: 19px;
   block-size: 19px;
+  /* отступ между рамкой и закрашенным квадратом */
   padding: 1px;
   border: 1px solid #fff;
 }
 
+/* закрашенный квадрат внутри; по умолчанию невидим */
 .search-form__pseudo-checkbox::after {
   content: '';
   display: block;
@@ -176,15 +200,18 @@ ol {
   opacity: 0;
 }
 
+/* когда настоящий чекбокс отмечен — показываем квадрат у соседнего псевдо-чекбокса */
 .search-form__checkbox:checked + .search-form__pseudo-checkbox::after {
   opacity: 1;
 }
 
 /* ---------- Кнопки ---------- */
 
+/* общие стили для обеих кнопок */
 .button {
   border: 1px solid #fff;
   color: #fff;
+  /* у кнопок шрифт по умолчанию не наследуется */
   font-family: inherit;
   font-size: 18px;
   font-weight: 700;
@@ -200,16 +227,20 @@ ol {
   background-color: #545050;
 }
 
+/* убираем обводку при клике мышью... */
 .button:focus {
   outline: none;
 }
 
+/* ...но оставляем при навигации с клавиатуры */
 .button:focus-visible {
   outline: 1px solid #fff;
+  /* зазор между рамкой кнопки и обводкой (двойная рамка как в макете) */
   outline-offset: 2px;
 }
 
 .search-form__submit-button {
+  /* прижимаем кнопку к низу формы */
   align-self: flex-end;
   inline-size: 194px;
   block-size: 34px;
@@ -217,7 +248,9 @@ ol {
 }
 
 .more-button {
+  /* не сжимается в списке с прокруткой */
   flex-shrink: 0;
+  /* 3px по бокам — чтобы кнопка совпадала по краям с карточками */
   inline-size: calc(100% - 6px);
   block-size: 34px;
   margin-inline: 3px;
@@ -230,6 +263,7 @@ ol {
   font-family: Oswald, sans-serif;
   font-size: 75px;
   font-weight: 700;
+  /* тесный интерлиньяж — часть дизайна */
   line-height: 94%;
   text-transform: uppercase;
 }
@@ -241,10 +275,13 @@ ol {
 /* ---------- Список карточек ---------- */
 
 .content__list-container {
+  /* нужен для позиционирования прелоадера внутри */
   position: relative;
   display: flex;
   flex-direction: column;
+  /* расстояние между списком и кнопкой «Показать ещё» */
   gap: 30px;
+  /* жёсткая высота + скролл, если карточек больше */
   block-size: 298px;
   overflow-y: auto;
 }
@@ -252,15 +289,18 @@ ol {
 .content__list {
   display: flex;
   flex-direction: column;
+  /* иначе список сожмётся до высоты контейнера и скролла не будет */
   flex-shrink: 0;
   gap: 30px;
 }
 
 .content__list-item {
+  /* место для обводки при фокусе, чтобы она не обрезалась */
   padding-inline: 3px;
 }
 
 .content__card-link {
+  /* блочная ссылка, чтобы работал фон на всю карточку */
   display: block;
   color: inherit;
   text-decoration: none;
@@ -271,6 +311,7 @@ ol {
   text-decoration: underline;
 }
 
+/* текущая карточка и нажатая выглядят одинаково */
 .content__card-link:active,
 .content__card-link_current {
   background-color: #545050;
@@ -286,42 +327,49 @@ ol {
 
 .content__video-card {
   display: flex;
+  /* текст и картинка прижаты к верху */
   align-items: flex-start;
   gap: 0;
 }
 
 .content__video-card-description-container {
+  /* занимает всё место, которое не занято картинкой */
   flex-grow: 1;
+  /* без этого длинное название не обрежется многоточием */
   min-inline-size: 0;
 }
 
 .content__video-card-title {
-  overflow: hidden;
   font-family: Oswald, sans-serif;
   margin-block-end: 6px;
   font-size: 30px;
   font-weight: 700;
   line-height: 100%;
   text-transform: uppercase;
+  /* длинное название — в одну строку с «…» на конце */
+  overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .content__video-card-description {
-  display: -webkit-box;
-  overflow: hidden;
   font-size: 18px;
   line-height: 16.2px;
+  /* обрезаем описание на 4 строках и ставим «…» */
+  display: -webkit-box;
+  overflow: hidden;
   line-clamp: 4;
   -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
 }
 
 .content__video-card-thumbnail {
+  /* картинка не сжимается, когда текст длинный */
   flex-shrink: 0;
   inline-size: 194px;
   min-inline-size: 194px;
   block-size: 103px;
+  /* заполняем блок, лишнее обрезаем, фокус по центру */
   object-fit: cover;
   object-position: center;
 }
